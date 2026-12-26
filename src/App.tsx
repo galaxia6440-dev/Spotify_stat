@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import {
   Activity, ArrowUpRight, BarChart3, Clock3, Disc3, Headphones,
-  Heart, LayoutDashboard, ListMusic, LogOut, Music2, Play, RefreshCw,
+  Heart, LayoutDashboard, ListMusic, LogOut, Music2, RefreshCw,
   ShieldCheck, Sparkles, UserRound, Users, X
 } from "lucide-react";
 import {
@@ -210,11 +211,11 @@ function App() {
   );
 }
 
-function StatCard({ icon, label, value, detail }: { icon: React.ReactNode; label: string; value: string; detail: string }) {
+function StatCard({ icon, label, value, detail }: { icon: ReactNode; label: string; value: string; detail: string }) {
   return <article className="stat-card"><div className="stat-top"><span className="stat-icon">{icon}</span><span className="stat-dot" /></div><div className="stat-label">{label}</div><div className="stat-value">{value}</div><div className="stat-detail">{detail}</div></article>;
 }
 
-function PanelHeading({ icon, title, subtitle, action }: { icon: React.ReactNode; title: string; subtitle: string; action?: () => void }) {
+function PanelHeading({ icon, title, subtitle, action }: { icon: ReactNode; title: string; subtitle: string; action?: () => void }) {
   return <div className="panel-heading"><div className="panel-title-icon">{icon}</div><div className="panel-title-copy"><h3>{title}</h3><p>{subtitle}</p></div>{action && <button className="text-action" onClick={action}>Tout voir <ArrowUpRight size={15} /></button>}</div>;
 }
 
